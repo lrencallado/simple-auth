@@ -18,7 +18,11 @@ class User extends Authenticatable
      * @var list<string>
      */
     protected $fillable = [
-        'name',
+        'first_name',
+        'middle_name',
+        'last_name',
+        'mobile_number',
+        'username',
         'email',
         'password',
     ];
@@ -44,5 +48,13 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    protected $appends = ['name'];
+
+    public function getNameAttribute(): string
+    {
+        $middleName = $this->middle_name ? substr($this->middle_name, 0, 1) . '. ' : null;
+        return "{$this->first_name} {$middleName}{$this->last_name}";
     }
 }
