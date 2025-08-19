@@ -1,6 +1,6 @@
 # Simple Auth (PHP, Laravel, Inertia, Vue)
 
-A Laravel-based project that implements multi-Step registration flow
+A Laravel-based project that implements multi-step registration flow
 
 ---
 
